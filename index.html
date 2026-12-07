@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جايد المراجعة | Mr Omar Abd Alhady</title>
+<meta name="description" content="خطوات مراجعة الشابتر على Physics Arena: الكود، الفيديوهات بالترتيب، وتسجيل الأساينمنتس.">
+<meta property="og:title" content="جايد مراجعة الشابتر - Mr Omar Abd Alhady">
+<meta property="og:description" content="امشي خطوة خطوة: الكود، Recaps، Solving Sessions، Higher Level، والأساينمنتس.">
+<meta name="theme-color" content="#1f4fd8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly teacher talking to a student, Egyptian Arabic, short lines.
+   IDEA: a manga page: each step is one framed panel the student ticks off.
+   PICTURE: the route map strip of the revision lecture, in watch order.
+   COLOUR and TYPE: Ink & Cobalt (white paper, ink, cobalt shadows, orange for optional), Lalezar + Cairo.
+   LAYOUT: header, route map, numbered strip, one step panel, prev/next. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b5f6a;--card:#fff;--soft:#f2f4fa;--blue:#1f4fd8;--blue2:#e9efff;--or:#ff7a1a;--or2:#fff3ea;--ok:#0f9d58;--bad:#d93025;--font:Cairo,Tahoma,'Segoe UI',sans-serif;--display:Lalezar,Cairo,sans-serif;--skew:skewX(-6deg);--ease:cubic-bezier(.2,.9,.3,1.15)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0f14;--ink:#f2f2f2;--mute:#a9adb8;--card:#151924;--soft:#1a2030;--blue:#5b84ff;--blue2:#18213d;--or2:#2a1a10}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0f14;--ink:#f2f2f2;--mute:#a9adb8;--card:#151924;--soft:#1a2030;--blue:#5b84ff;--blue2:#18213d;--or2:#2a1a10}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.7 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,14px) 60px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.who{font:400 22px var(--display);color:var(--blue)}
+.mute{color:var(--mute)}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:2px 10px;transform:var(--skew)}
+.tag.or{background:var(--or);color:#111}.tag.blue{background:var(--blue);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:3px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--blue);color:#fff}.btn.ok{background:var(--ok);color:#fff}.btn.acc{background:var(--or);color:#111}
+.btn.ghost{box-shadow:none;border-width:2px;min-height:38px;padding:0 12px;font-size:14px}
+.btn:focus-visible,.strip button:focus-visible,.chk:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+/* route map */
+.map{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--blue);background:var(--card);padding:18px clamp(12px,3vw,24px) 20px;margin-bottom:28px}
+.map h3{margin:0 0 12px;font:800 17px var(--font)}
+.route{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.stop{flex:1 1 120px;border:3px solid var(--ink);padding:8px 10px;text-align:center;background:var(--card);box-shadow:5px 5px 0 var(--blue);display:flex;flex-direction:column;justify-content:center}
+.stop b{display:block;font-size:15px;direction:ltr}.stop small{color:var(--mute);font-weight:700;font-size:13px}
+.stop.opt{border-style:dashed;box-shadow:5px 5px 0 var(--or);background:var(--or2)}
+.stop.as{box-shadow:5px 5px 0 var(--ink)}
+.stop.done{background:var(--ink);color:var(--bg)}.stop.done small{color:var(--bg);opacity:.8}
+.arw{align-self:center;font:900 22px var(--font);color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px;font-weight:700;color:var(--mute)}
+/* progress */
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:800}
+.bar{flex:1;height:11px;background:var(--soft);border:2px solid var(--ink);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s var(--ease)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.strip button{min-width:44px;height:44px;border:3px solid var(--ink);background:var(--card);font-weight:800;cursor:pointer;transform:var(--skew)}
+.strip .done{background:var(--ink);color:var(--bg)}
+.strip .skip{background:var(--or2);border-style:dashed}
+.strip .now{background:var(--blue);border-color:var(--blue);color:#fff;transform:var(--skew) scale(1.08)}
+/* step panel */
+.panel{position:relative;background:var(--card);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--blue);padding:clamp(20px,4vw,34px);padding-top:40px}
+.panel.opt{box-shadow:8px 8px 0 var(--or)}
+.corner{position:absolute;top:-4px;left:-4px;background:var(--ink);color:var(--bg);font:400 22px var(--display);padding:2px 16px}
+.panel .tag{margin-bottom:10px}
+.panel p{margin:0 0 12px}
+.panel ol,.panel ul{margin:0 0 14px;padding-inline-start:22px}.panel li{margin-bottom:6px}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.note{border:3px solid var(--ink);background:var(--blue2);padding:10px 14px;margin:14px 0;font-weight:700}
+.note.warn{background:var(--or2);box-shadow:5px 5px 0 var(--or)}
+.note.big{font-size:17px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.chk{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:3px solid var(--ink);background:var(--card);box-shadow:5px 5px 0 var(--blue);cursor:pointer;font-weight:800;text-align:start}
+.chk .box{flex:none;width:24px;height:24px;border:3px solid var(--ink);display:grid;place-items:center;font-size:15px}
+.chk.on{background:var(--blue2);border-color:var(--blue)}.chk.on .box{background:var(--blue);border-color:var(--blue);color:#fff}
+.fork{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:16px 0}
+.fork .btn{min-height:84px;flex-direction:column;gap:2px;text-align:center;line-height:1.35}
+.fork .btn small{font-weight:700;opacity:.85}
+.fork .btn.sel{outline:4px solid var(--blue);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+.status{font-weight:800;font-size:14px}
+.status.ok{color:var(--ok)}.status.no{color:var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.in{animation:inR .38s var(--ease)}@keyframes inR{from{opacity:0;transform:translateX(-40px) rotate(-.6deg)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;box-shadow:3px 3px 0 var(--blue);opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+/* platform mock screens, drawn in the same ink style */
+.scr{margin:18px auto 8px;max-width:560px;border:3px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--ink);direction:ltr;text-align:left;font-size:14px}
+.scr-bar{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:3px solid var(--ink);background:var(--soft);font-weight:800;font-size:12px}
+.scr-bar i{width:10px;height:10px;border:2px solid var(--ink);border-radius:50%}.scr-bar span{margin-left:6px}
+.scr-in{padding:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs span{flex:none;border:2px solid var(--ink);padding:2px 9px;font-weight:800;font-size:12px;background:var(--card)}
+.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:3px 3px 0 var(--or)}
+.rv{border:2px solid var(--ink);padding:10px;margin-top:10px}
+.rv-h{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.rv-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.st{font-weight:800;font-size:12px;border:2px solid var(--ink);padding:0 8px}
+.st.lock{background:var(--soft)}.st.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.mb{border:2px solid var(--ink);padding:2px 10px;font-weight:800;font-size:12px;background:var(--card)}
+.mb.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mb.hot{box-shadow:0 0 0 3px var(--or)}
+.inp{display:flex;gap:8px;margin-top:6px}.inp b{flex:1;border:2px solid var(--ink);padding:3px 10px;letter-spacing:2px;font-weight:800}
+.msg{margin-top:8px;color:var(--ok);font-weight:800;font-size:13px}
+.ls{border:2px solid var(--ink);margin-top:8px;opacity:.38}
+.ls.hl{opacity:1;border-color:var(--blue);box-shadow:4px 4px 0 var(--or)}
+.ls h5{margin:0;padding:4px 10px;font:800 13px var(--font);border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}
+.ls h5 em{font-style:normal;font-size:11px;color:var(--or)}
+.its{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px}
+.its span{border:2px solid var(--ink);padding:1px 8px;font-weight:700;font-size:12px}
+.its span:first-child{background:var(--ink);color:var(--bg)}
+.cap{text-align:center;font-size:13px;color:var(--mute);font-weight:700;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.arw{display:none}.stop{flex-basis:calc(50% - 5px)}.nav .btn{flex:1}}
+</style></head><body><div class="wrap">
+
+<header class="top">
+  <div><span class="tag blue">Online Revision</span><h1>جايد مراجعة الشابتر</h1><div class="mute">امشي معايا خطوة خطوة، وكل ما تخلّص خطوة دوس «خلصت».</div></div>
+  <div style="text-align:left"><div class="who">Mr Omar Abd Alhady</div><button class="btn ghost" id="theme" type="button">الوضع الليلي</button></div>
+</header>
+
+<section class="map" aria-label="ترتيب المراجعة">
+  <h3>المراجعة ماشية بالترتيب ده</h3>
+  <div class="route" id="route"></div>
+  <div class="legend"><span><span class="tag or">اختياري</span> لو ناسي الشابتر أو مش واثق</span><span><span class="tag">أساسي</span> لازم بالترتيب</span></div>
+</section>
+
+<div class="prog"><span id="pct">0%</span><div class="bar"><i id="barI"></i></div><button class="btn ghost" id="reset" type="button">ابدأ من الأول</button></div>
+<nav class="strip" id="strip" aria-label="الخطوات"></nav>
+<main id="stage"></main>
+<div class="nav"><button class="btn" id="prev" type="button">→ السابق</button><button class="btn pri" id="next" type="button">التالي ←</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>{
+const B=(c)=>`<div class="scr" aria-hidden="true"><div class="scr-bar"><i></i><i></i><i></i><span>Physics Arena</span></div><div class="scr-in">${c}</div></div><p class="cap">شكل توضيحي للي هتشوفه جوه المنصة</p>`;
+const TABS=`<div class="tabs"><span>Home</span><span>My Study</span><span>My Marks</span><span>Exams Portal</span><span class="on">Online Revisions</span></div>`;
+const LS=[['basic','Basic Explain',['Basic Explain'],1],['rules','Rules',['Chapter Rules'],1],['recaps','Recaps',['Part 1','Part 2','Part 3','...']],['solving','Solving Sessions',['Part 1','Part 2','...']],['higher','Higher Level Questions',['Part 1','Part 2','...']],['assign','Assignments',['Revision Book Part 1','Part 2','Part 3','Part 4','Part 5']]];
+const OPEN=hl=>B(`${TABS}<div class="rv-f" style="margin-top:10px"><span class="mb">&larr; Back</span><b>Chapter Revision</b><span class="st ok">21 days left</span></div>`+LS.map(([id,n,its,o])=>`<div class="ls ${hl.includes(id)?'hl':''}"><h5>${n}${o?'<em>optional</em>':''}</h5><div class="its">${its.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join(''));
+const CARD=B(`${TABS}<div class="rv"><div class="rv-h"><span>Chapter Revision</span><span class="mute">price</span></div><div class="rv-f"><span class="st lock">Locked</span><span class="mb hot">Get your code on WhatsApp</span></div></div>`);
+const CODE=B(`${TABS}<div style="margin-top:10px;font-weight:800">Revision code <span class="mute">كود المراجعة</span></div><div class="inp"><b>AB12-CD34</b><span class="mb pri hot">Unlock</span></div><div class="msg">Unlocked! The lessons are open for 3 weeks.</div>`);
+const STEPS=[
+ {id:'buy',t:'اشتري المراجعة وخد الكود',h:`
+  <ol><li>افتح تبويب <span class="en">Online Revisions</span> على المنصة، هتلاقي المراجعة مكتوب عليها <span class="en">Locked</span> وجنبها السعر.</li>
+  <li>ادفع، وبعدين دوس <span class="en">Get your code on WhatsApp</span> وابعت صورة الدفع.</li>
+  <li>هيوصلك <b>كود المراجعة</b> على الواتساب.</li></ol>
+  ${CARD}
+  <div class="note">الكود بتاعك لوحدك وبيتستخدم <b>مرة واحدة بس</b>، فمتدّيهوش لحد.</div>`},
+ {id:'code',t:'ادخل الكود على المنصة',h:`
+  <ol><li>افتح المنصة <span class="en">Physics Arena</span> وادخل بالـ <span class="en">ID</span> والباسورد بتوعك.</li>
+  <li>روح على تبويب <span class="en">Online Revisions</span>.</li>
+  <li>انزل لخانة <span class="en">Revision code</span>، اكتب الكود ودوس <span class="en">Unlock</span>.</li>
+  <li>هتلاقي <b>محاضرة المراجعة</b> اتفتحت معاك على طول.</li></ol>
+  ${CODE}
+  <div class="note warn">المراجعة بتفضل مفتوحة <b>3 أسابيع</b> من وقت ما تدخل الكود، وعدد الأيام الباقية مكتوب فوق. نظّم وقتك.</div>
+  <div class="note">لو قفلت المنصة ورجعت، هتلاقي جنب المراجعة زرار <span class="en">Open lessons</span>. المحاضرة فيها كل فيديوهات المراجعة بالترتيب اللي في الخريطة فوق. كمّل الجايد وأنا هقولك تشوف إيه الأول.</div>`},
+ {id:'check',t:'اسأل نفسك: الشابتر معاك ولا ناسيه؟',fork:true,h:`
+  <p>قبل ما تبدأ، جاوب بصراحة: فاكر الشابتر وقوانينه كويس؟</p>
+  <div class="fork">
+   <button class="btn acc" data-f="lost" type="button">ناسي / مش واثق<small>هبدأ بالفيديوهات الاختيارية الأول</small></button>
+   <button class="btn pri" data-f="good" type="button">الدنيا معايا تمام<small>هخش على الريكابس على طول</small></button>
+  </div>
+  <p class="mute">تقدر ترجع تغيّر اختيارك في أي وقت.</p>
+  ${OPEN(['basic', 'rules'])}`},
+ {id:'basic',t:'Basic Explain',opt:true,h:`
+  <span class="tag or">اختياري</span>
+  <p>فيديو واحد فيه <b>شرح بسيط وسلس للشابتر كله</b>. ده لو نسيت التفاصيل خالص وعايز تفتكر الشابتر من الأول بهدوء.</p>
+  <div class="note">لو الدنيا معاك كويسة، متضيعش وقتك هنا وخش على الريكابس.</div>
+  ${OPEN(['basic'])}`},
+ {id:'rules',t:'Rules',opt:true,h:`
+  <span class="tag or">اختياري</span>
+  <p>محاضرة واحدة فيها <b>كل قوانين الشابتر متجمعة</b> في مكان واحد.</p>
+  <p>شوفها لو مش فاكر القوانين أو بتتلخبط فيها وانت بتحل.</p>
+  <div class="note">نصيحة: اكتب القوانين في ورقة جنبك وانت بتتفرج، هتحتاجها في الحل.</div>
+  ${OPEN(['rules'])}`},
+ {id:'recaps',t:'Recaps',h:`
+  <span class="tag">أساسي</span>
+  <p><b>ريكابس الشابتر</b> متقسمة لأجزاء: <span class="en">Part 1, Part 2, …</span></p>
+  <ul><li>شوفهم <b>بالترتيب</b>، متنطش من جزء لجزء.</li><li>كل جزء بيبني على اللي قبله.</li></ul>
+  <div class="note">خلّص كل أجزاء الريكابس وبعدين دوس «خلصت».</div>
+  ${OPEN(['recaps'])}`},
+ {id:'solving',t:'Solving Sessions',h:`
+  <span class="tag">أساسي</span>
+  <p>دي <b>حصص حل بس</b>، برضه متقسمة لأجزاء وبتتشاف <b>بالترتيب</b>.</p>
+  <ul><li>حاول تحل السؤال بنفسك الأول، وبعدين شوف الحل.</li><li>أو حل معايا في الفيديو خطوة بخطوة.</li></ul>
+  <div class="note warn"><b>مهم:</b> الأسئلة دي من كتاب الريفيجن. سواء حليت لوحدك أو حليت معايا، لازم <b>تسجّل إجاباتك</b> في الأساينمنتس على المنصة (الخطوة الأخيرة).</div>
+  ${OPEN(['solving'])}`},
+ {id:'higher',t:'Higher Level Questions',h:`
+  <span class="tag">أساسي</span>
+  <p>فيديوهات حل لـ<b>أسئلة مستوى أعلى شوية</b>، وبرضه بتتشاف <b>بالترتيب</b>.</p>
+  <p>دي اللي بتفرق معاك في الدرجة، فركّز فيها كويس.</p>
+  ${OPEN(['higher'])}`},
+ {id:'assign',t:'سجّل إجاباتك في الأساينمنتس',parts:5,h:`
+  <span class="tag">أساسي</span>
+  <p><b>كتاب الريفيجن</b> اللي معاك فيه <b>5 بارتس</b>، وكل بارت موجود على المنصة على شكل <span class="en">Assignment</span>.</p>
+  <div class="note warn big">سواء حليت لوحدك أو حليت مع المستر في الفيديو، <b>لازم تسجّل إجاباتك</b> في الأساينمنت. كل البارتس هتتسلّم على المنصة وعليها <b>درجات بتتحاسب عليها</b>.</div>
+  ${OPEN(['assign'])}
+  <p>البارتس دي موجودة في محاضرة المراجعة تحت <span class="en">Assignments</span>، وكل واحد بيفتح في صفحة جديدة. حل وسجّل إجاباتك ودوس تسليم.</p>
+  <p>علّم على كل بارت سجّلت إجاباته:</p>
+  <div class="parts" id="parts"></div>`},
+];
+const KEY='omar-revision-guide-v1';
+let S={done:{},fork:null,parts:[],cur:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const skipped=s=>s.opt&&S.fork==='good';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+
+function renderRoute(){
+  const stops=[['basic','Basic Explain','شرح بسيط'],['rules','Rules','القوانين'],['recaps','Recaps','بالأجزاء'],['solving','Solving Sessions','حل بس'],['higher','Higher Level','أسئلة أعلى'],['assign','Assignments','5 بارتس']];
+  $('route').innerHTML=stops.map(([id,n,s],i)=>{const st=STEPS.find(x=>x.id===id);
+    const cls=(st.opt?'opt ':'')+(id==='assign'?'as ':'')+(S.done[id]?'done':'');
+    return (i?'<span class="arw" aria-hidden="true">←</span>':'')+`<div class="stop ${cls}"><b>${n}</b><small>${st.opt?'اختياري · ':''}${s}</small></div>`}).join('');
+}
+function renderStrip(){
+  $('strip').innerHTML=STEPS.map((s,i)=>`<button type="button" data-i="${i}" class="${i===S.cur?'now':S.done[s.id]?'done':skipped(s)?'skip':''}" aria-label="خطوة ${i+1}: ${s.t}" title="${s.t}">${i+1}</button>`).join('');
+  const need=STEPS.filter(s=>!skipped(s)),n=need.filter(s=>S.done[s.id]).length,p=Math.round(n/need.length*100);
+  $('pct').textContent=p+'%';$('barI').style.width=p+'%';
+}
+function renderStage(){
+  const s=STEPS[S.cur],d=S.done[s.id];
+  let acts='';
+  if(!s.fork){
+    acts=`<div class="acts"><button class="btn ok" data-a="done" type="button">✓ خلصت</button><button class="btn" data-a="undo" type="button">لسه</button>
+    <span class="status ${d?'ok':'no'}">${d?'تمام، الخطوة دي خلصت':'لسه مخلصتش الخطوة دي'}</span></div>`;
+    if(skipped(s))acts=`<div class="note">انت قلت إن الدنيا معاك تمام، فالخطوة دي ممكن تتخطاها. لو حبيت تشوفها برضه، عادي.</div>`+acts;
+  }
+  $('stage').innerHTML=`<article class="panel ${s.opt?'opt':''} in"><span class="corner">${S.cur+1}</span><h2>${s.t}</h2>${s.h}${acts}</article>`;
+  if(s.parts){
+    $('parts').innerHTML=Array.from({length:s.parts},(_,i)=>`<button type="button" class="chk ${S.parts[i]?'on':''}" data-p="${i}" aria-pressed="${!!S.parts[i]}"><span class="box">${S.parts[i]?'✓':''}</span><span><span class="en">Part ${i+1}</span><br><small class="mute">${S.parts[i]?'اتسجّلت':'لسه'}</small></span></button>`).join('');
+  }
+  if(s.fork)document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('sel',b.dataset.f===S.fork));
+  $('prev').disabled=S.cur===0;
+  $('next').textContent=S.cur===STEPS.length-1?'خلصت المراجعة 🎉':'التالي ←';
+}
+function render(){renderRoute();renderStrip();renderStage()}
+function go(i){S.cur=Math.max(0,Math.min(STEPS.length-1,i));save();render();window.scrollTo({top:$('strip').offsetTop-20,behavior:'smooth'})}
+function nextIdx(i){let j=i+1;while(j<STEPS.length&&skipped(STEPS[j]))j++;return j}
+
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+$('stage').addEventListener('click',e=>{
+  const s=STEPS[S.cur],a=e.target.closest('[data-a]'),f=e.target.closest('[data-f]'),p=e.target.closest('[data-p]');
+  if(f){S.fork=f.dataset.f;S.done.check=true;save();toast(S.fork==='good'?'تمام! هنخش على الريكابس':'ماشي، نبدأ بالـ Basic Explain');go(nextIdx(S.cur));return}
+  if(p){const i=+p.dataset.p;S.parts[i]=!S.parts[i];if(S.parts.filter(Boolean).length===s.parts){S.done.assign=true;toast('برافو! سجّلت كل البارتس')}else S.done.assign=false;save();render();return}
+  if(a){
+    if(a.dataset.a==='done'){
+      if(s.parts&&S.parts.filter(Boolean).length<s.parts){toast('علّم على كل البارتس الخمسة الأول');return}
+      S.done[s.id]=true;save();toast('برافو! ✓');if(S.cur<STEPS.length-1)go(nextIdx(S.cur));else render();
+    }else{S.done[s.id]=false;save();toast('ماشي، كمّلها وارجع علّم');render()}
+  }
+});
+$('prev').addEventListener('click',()=>{let j=S.cur-1;while(j>0&&skipped(STEPS[j]))j--;go(j)});
+$('next').addEventListener('click',()=>{
+  if(S.cur===STEPS.length-1){const left=STEPS.filter(s=>!skipped(s)&&!S.done[s.id]);toast(left.length?'لسه فاضل: '+left.map(s=>s.t).join('، '):'عاش! خلصت المراجعة كلها 🎉');return}
+  go(nextIdx(S.cur));
+});
+$('reset').addEventListener('click',()=>{S={done:{},fork:null,parts:[],cur:0};save();render();toast('بدأنا من الأول')});
+const root=document.documentElement;
+$('theme').addEventListener('click',()=>{const dark=root.dataset.theme!=='dark'&&!(root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);root.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'الوضع النهاري':'الوضع الليلي'});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click()});
+render();
+}</script></body></html>
